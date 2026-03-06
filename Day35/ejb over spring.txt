@@ -1,0 +1,210 @@
+What is the EJB Framework?
+
+Enterprise JavaBeans (EJB) is a server-side component architecture introduced by Sun Microsystems as part of the Java Platform, Enterprise Edition (Java EE) to build large-scale enterprise applications.
+
+EJB provides a way to build distributed, transactional, secure, and scalable business logic running inside an application server.
+
+Common application servers that supported EJB include:
+
+ JBoss Application Server
+ WebLogic Server
+ WebSphere Application Server
+
+These servers provide container services like transaction management, security, and pooling.
+
+Architecture of EJB
+
+Typical EJB architecture layers:
+
+Client--  GUI App- web App
+   ↓
+Application Server (EJB Container)  -- xml/
+   ↓
+Enterprise Beans (Business Logic)-- Actual Business Logic
+   ↓
+Database
+
+Types of EJB
+
+ 1. Session Beans - Used for business logic.
+
+Types:
+
+ Stateless Session Bean  -- not stores user state
+ Stateful Session Bean  -- stores user state
+ Singleton Session Bean -- an instance
+
+2. Entity Beans -- 
+
+Used for database persistence.
+
+Two types:
+
+ BMP
+ CMP
+replaced by JPA
+3. Message Driven Beans (MDB)
+
+Used for asynchronous messaging.
+
+Works with messaging systems like:
+
+ Java Message Service (JMS)
+
+Example:
+
+Order placed → message queue → MDB processes it
+
+Problems with EJB (Why Developers Were Unhappy) -
+
+Early versions like EJB 2.x were very complex.
+
+1. Too Much Boilerplate Code
+
+For a single bean, developers had to create:
+
+Home Interface
+Remote Interface
+Bean Class
+Deployment Descriptor (XML)
+
+This made development slow and difficult.
+
+2. Heavy Application Servers Required
+
+EJB applications required large servers like:
+
+ WebLogic Server
+ WebSphere Application Server
+
+Problems:
+
+ Expensive licenses
+ Heavy memory usage
+ Slow startup
+
+3. Difficult Testing
+
+EJB components needed a container to run.
+
+Meaning:
+
+ Hard to run unit tests
+ Hard to test business logic independently
+
+4. Complex Configuration (XML Heavy)
+
+EJB relied heavily on XML files.
+
+Example:
+ejb-jar.xml
+weblogic-ejb-jar.xml
+
+Large enterprise projects sometimes had thousands of lines of XML.
+
+5. Tight Coupling with Application Server
+
+EJB components depended strongly on the container environment.
+
+This reduced:
+
+ portability
+ flexibility
+
+Why Spring Came to the Market -
+
+The Spring Framework, created by Rod Johnson in 2003, was introduced to solve the problems of EJB.
+
+The main idea was:
+
+> “Provide enterprise features without the heavy complexity of EJB.”
+
+Key Advantages of Spring over EJB
+
+1. Lightweight Framework
+
+Spring applications can run on:
+
+ Apache Tomcat
+ Jetty
+
+No need for heavy enterprise servers.
+
+2. POJO Programming
+
+Spring uses POJO (Plain Old Java Objects).
+
+Example:
+
+public class OrderService {
+    public void placeOrder() {
+        System.out.println("Order placed");
+    }
+}
+
+No need to implement special EJB interfaces.
+
+3. Dependency Injection (DI)
+
+Spring introduced Inversion of Control (IoC).
+
+Example:
+
+@Service
+public class PaymentService {
+}
+
+Objects are automatically managed by Spring container.
+
+4. Easy Testing
+
+Spring components can be tested easily using:
+
+ JUnit
+
+No need to start a full application server.
+
+5. Reduced XML / Annotation Based
+
+Spring gradually replaced XML with annotations:
+
+@Component
+@Service
+@Repository
+@Autowired
+
+This made code cleaner and shorter.
+
+6. Modular Ecosystem
+
+Spring introduced many useful modules:
+
+ Spring MVC  -- web app
+ Spring Boot  -- conf free
+ Spring Data  -- db access
+ Spring Security -- auth & authenti
+
+EJB vs Spring (Quick Comparison)
+
+| Feature                       | EJB                    | Spring             |
+| ------------------                  | ----------------         | ----------------       |
+| Complexity                 | High                  | Low                |
+| Server Requirement   | Heavy App Server  | Lightweight      |
+| Development Speed   | Slow                  | Fast                |
+| Programming Model  | Component Based  | POJO Based       |
+| Testing                        | Difficult             | Easy                 |
+| Configuration           | XML Heavy          | Annotation Based |
+
+Current Industry Trend
+
+Today most enterprise applications use:
+
+ Spring Boot
+ Spring Framework
+ Spring Cloud
+
+EJB is rarely used in modern projects, though some legacy systems still run it.
+
+One-Line Summary
+
+> EJB provided enterprise features but was complex and heavy; the Spring Framework simplified enterprise Java development using lightweight, POJO-based architecture with dependency injection.
